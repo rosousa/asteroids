@@ -39,16 +39,16 @@ def main() -> None:
 
         updatable.update(dt)
 
-        for obj in asteroids:
-            if obj.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
 
             for shot in shots:
-                if obj.collides_with(shot):
+                if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
-                    obj.kill()
+                    asteroid.split()
                     shot.kill()
 
         screen.fill("black")
@@ -59,7 +59,6 @@ def main() -> None:
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
-
 
 
 if __name__ == "__main__":
